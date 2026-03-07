@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve a Table — Cafe Gokulam, Bangalore</title>
+  <meta name="description" content="Book a table at Cafe Gokulam, AECS Layout Bangalore. Easy online reservation. Open 7 AM–11 PM daily. Call +91 82170 15391." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+
+  <nav class="navbar always-solid" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">☕</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Cafe Gokulam</span>
+        <span class="nav-logo-sub">Pure Veg · Bangalore</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="reservation.html" class="active">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="reservation.html" class="nav-reserve">Reserve a Table</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Reserve Your Table</h1>
+      <p>Book ahead and we'll have your favourite spot ready and waiting.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="form-page-layout">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <h2>Make a Reservation</h2>
+          <p>Fill in your details and we'll confirm your booking right away.</p>
+        </div>
+
+        <div class="alert alert-success" id="resSuccess"></div>
+        <div class="alert alert-error" id="resError"></div>
+
+        <form id="reservationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-name">Full Name *</label>
+              <input type="text" id="res-name" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="res-phone">Phone Number *</label>
+              <input type="tel" id="res-phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="res-email">Email Address *</label>
+            <input type="email" id="res-email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-date">Date *</label>
+              <input type="date" id="res-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="res-time">Preferred Time *</label>
+              <select id="res-time" name="time" required>
+                <option value="">Select a time</option>
+                <optgroup label="Morning">
+                  <option>07:00 AM</option>
+                  <option>07:30 AM</option>
+                  <option>08:00 AM</option>
+                  <option>08:30 AM</option>
+                  <option>09:00 AM</option>
+                  <option>09:30 AM</option>
+                  <option>10:00 AM</option>
+                  <option>10:30 AM</option>
+                  <option>11:00 AM</option>
+                  <option>11:30 AM</option>
+                </optgroup>
+                <optgroup label="Afternoon">
+                  <option>12:00 PM</option>
+                  <option>12:30 PM</option>
+                  <option>01:00 PM</option>
+                  <option>01:30 PM</option>
+                  <option>02:00 PM</option>
+                  <option>02:30 PM</option>
+                </optgroup>
+                <optgroup label="Evening">
+                  <option>06:00 PM</option>
+                  <option>06:30 PM</option>
+                  <option>07:00 PM</option>
+                  <option>07:30 PM</option>
+                  <option>08:00 PM</option>
+                  <option>08:30 PM</option>
+                  <option>09:00 PM</option>
+                  <option>09:30 PM</option>
+                  <option>10:00 PM</option>
+                  <option>10:30 PM</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Number of Guests *</label>
+            <select id="res-guests" name="guests" required>
+              <option value="">How many guests?</option>
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+              <option value="6">6 People</option>
+              <option value="7">7 People</option>
+              <option value="8">8 People</option>
+              <option value="9">9+ People (Large Group)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-message">Special Requests <span style="font-weight:400;color:var(--text-300)">(optional)</span></label>
+            <textarea id="res-message" name="message" placeholder="Dietary needs, special occasion, seating preference..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold submit-btn" id="resBtn">
+            Confirm Reservation
+          </button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="info-sidebar">
+        <div class="info-card">
+          <div class="info-card-icon-row">
+            <div class="info-card-icon">📍</div>
+            <h4>Our Location</h4>
+          </div>
+          <p>No 41 & 42, Jayappa Layout, Kudlu,<br>AECS Layout A Block, Singasandra,<br>Bengaluru — 560068, Karnataka</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon-row">
+            <div class="info-card-icon">📞</div>
+            <h4>Call to Reserve</h4>
+          </div>
+          <a href="tel:+918217015391" class="phone-link">+91 82170 15391</a>
+          <p style="margin-top:8px;">Prefer talking? We're happy to take your booking over the phone.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon-row">
+            <div class="info-card-icon">🕐</div>
+            <h4>Opening Hours</h4>
+          </div>
+          <div class="hours-row">
+            <span class="day">Monday – Sunday</span>
+            <span class="open-pill">Open</span>
+          </div>
+          <div class="hours-row">
+            <span class="day">All Days</span>
+            <span class="time">7:00 AM – 11:00 PM</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon-row">
+            <div class="info-card-icon">ℹ️</div>
+            <h4>Reservation Policy</h4>
+          </div>
+          <ul class="policy-list">
+            <li>Tables held for 15 minutes after booked time</li>
+            <li>For groups of 10+, please call us directly</li>
+            <li>No advance payment required</li>
+            <li>Free cancellation — just give us a heads up</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon-row">
+            <div class="info-card-icon">🍽️</div>
+            <h4>What We Offer</h4>
+          </div>
+          <div class="services-row">
+            <span class="svc-tag">🏠 Dine-in</span>
+            <span class="svc-tag">🛵 Delivery</span>
+            <span class="svc-tag">📦 Takeaway</span>
+            <span class="svc-tag">🌿 Pure Veg</span>
+            <span class="svc-tag">🌳 Outdoor Seating</span>
+            <span class="svc-tag">💰 ₹300 for Two</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" style="margin-top:96px;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">☕</div>
+            <div>
+              <div class="footer-logo-name">Cafe Gokulam</div>
+              <span class="footer-logo-sub">Pure Veg · Bangalore</span>
+            </div>
+          </div>
+          <p>Authentic Karnataka and South Indian cuisine in AECS Layout, Bangalore.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon">F</a>
+            <a href="#" class="social-icon">In</a>
+            <a href="#" class="social-icon">X</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservation.html">Reservations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="menu.html#breakfast">Breakfast</a></li>
+            <li><a href="menu.html#dosa">Dosa</a></li>
+            <li><a href="menu.html#northindian">North Indian</a></li>
+            <li><a href="menu.html#beverages">Beverages</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <div class="footer-contact-item"><span class="icon">📍</span><p>AECS Layout A Block, Bangalore — 560068</p></div>
+          <div class="footer-contact-item"><span class="icon">📞</span><a href="tel:+918217015391">+91 82170 15391</a></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><p>Mon–Sun: 7:00 AM – 11:00 PM</p></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+          <p>&copy; 2025 Cafe Gokulam, Bangalore. All rights reserved.</p>
+          <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>
