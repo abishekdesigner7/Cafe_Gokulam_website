@@ -44,21 +44,31 @@ if (form) {
     setLoading(true);
 
     try {
-      const res  = await fetch('/api/reservations', {
+      const res = await fetch('/api/reservations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
       const json = await res.json();
-
       if (res.ok && json.success) {
         showAlert(successEl, `Reservation confirmed! We'll see you on ${data.date} at ${data.time}. Looking forward to serving you, ${data.name}!`);
         form.reset();
-      } else {
-        showAlert(errorEl, json.error || 'Something went wrong. Please try again.');
+        return;
       }
     } catch {
-      showAlert(errorEl, 'Unable to connect. Please call us directly at +91 82170 15391.');
+      // Backend unavailable (e.g. Netlify static) — fall back to Netlify Forms
+    }
+
+    // Netlify Forms fallback
+    try {
+      const formData = new FormData();
+      formData.append('form-name', 'reservation');
+      Object.entries(data).forEach(([k, v]) => formData.append(k, v));
+      await fetch('/', { method: 'POST', body: formData });
+      showAlert(successEl, `Reservation received! We'll see you on ${data.date} at ${data.time}. Thank you, ${data.name}!`);
+      form.reset();
+    } catch {
+      showAlert(errorEl, 'Unable to submit. Please call us at +91 82170 15391.');
     } finally {
       setLoading(false);
     }

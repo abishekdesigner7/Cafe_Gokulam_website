@@ -41,21 +41,31 @@ if (form) {
     setLoading(true);
 
     try {
-      const res  = await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
       const json = await res.json();
-
       if (res.ok && json.success) {
         showAlert(successEl, `Thank you, ${data.name}! Your message has been received. We'll get back to you soon.`);
         form.reset();
-      } else {
-        showAlert(errorEl, json.error || 'Something went wrong. Please try again.');
+        return;
       }
     } catch {
-      showAlert(errorEl, 'Unable to connect. Please call us at +91 82170 15391.');
+      // Backend unavailable — fall back to Netlify Forms
+    }
+
+    // Netlify Forms fallback
+    try {
+      const formData = new FormData();
+      formData.append('form-name', 'contact');
+      Object.entries(data).forEach(([k, v]) => formData.append(k, v));
+      await fetch('/', { method: 'POST', body: formData });
+      showAlert(successEl, `Thank you, ${data.name}! Your message has been received. We'll get back to you soon.`);
+      form.reset();
+    } catch {
+      showAlert(errorEl, 'Unable to submit. Please call us at +91 82170 15391.');
     } finally {
       setLoading(false);
     }
