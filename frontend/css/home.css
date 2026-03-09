@@ -249,31 +249,17 @@
   width: 100%;
   aspect-ratio: 4/5;
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, var(--cream-300), var(--cream-200));
-  border: 2px solid var(--cream-300);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   position: relative;
-}
-.about-img-placeholder {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-.about-img-placeholder .emoji { font-size: 5rem; display: block; margin-bottom: 12px; }
-.about-img-placeholder p {
-  font-family: var(--ff-heading);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--brown-500);
+  box-shadow: var(--shadow-lg);
 }
 .about-main-img::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, rgba(200,150,62,0.1), rgba(59,31,10,0.05));
+  background: linear-gradient(to bottom, transparent 60%, rgba(26,13,5,0.45) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Floating stat card on image */
@@ -377,13 +363,18 @@
   border-color: var(--gold-300);
 }
 .special-card-top {
-  height: 140px;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;
   position: relative;
   overflow: hidden;
+  padding: 0;
+}
+.special-card-top svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 /* Unique gradient per card via nth-child */
 .special-card:nth-child(1) .special-card-top { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
@@ -391,7 +382,7 @@
 .special-card:nth-child(3) .special-card-top { background: linear-gradient(135deg, #FDE8D4, #FACFB0); }
 .special-card:nth-child(4) .special-card-top { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
 .special-card:nth-child(5) .special-card-top { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
-.special-card:nth-child(6) .special-card-top { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+.special-card:nth-child(6) .special-card-top { background: linear-gradient(135deg, #FDF3E3, #F5E4CC); }
 .special-card.featured .special-card-top { background: linear-gradient(135deg, var(--brown-700), var(--brown-600)); }
 .special-card.featured .special-card-top::after {
   content: '⭐ Signature';
